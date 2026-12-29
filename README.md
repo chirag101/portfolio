@@ -8,15 +8,14 @@ css/style.css       design (colors and fonts are at the top)
 js/main.js          mobile menu, scroll reveal, active nav link
 assets/fonts        self-hosted fonts (Open Font License)
 assets/images       favicon and link preview image
-assets/resume       put the resume PDF here
+assets/resume       resume PDF behind the download buttons
 ```
 
-## Still to fill in
+## Edit
 
-Search `index.html` for `EDIT` and `is-pending`. Each inactive item has the finished line in a comment above it.
-
-- [ ] Resume: save as `assets/resume/Chirag-Patel-Resume.pdf` and switch on both resume links
-- [ ] Store links and descriptions for projects
+- Text, links and projects: `index.html`. Look for the `EDIT` comments.
+- Resume: replace `assets/resume/Chirag-Patel-Resume.pdf` and keep the same file name.
+- Colors and fonts: the top of `css/style.css`.
 
 ## Preview locally
 
