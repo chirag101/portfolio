@@ -25,6 +25,5 @@ assets/resume       resume PDF behind the download buttons
 
 In the repository, open Settings > Pages, choose "Deploy from a branch", then select the branch and `/ (root)`.
 
-The address is `https://chirag101.github.io/chiragpatel.github.io/`. If the repository is renamed to
-`chirag101.github.io`, it becomes `https://chirag101.github.io/`. All asset paths are relative, so only the four
-absolute addresses at the top of `index.html` need updating.
+The address is `https://chirag101.github.io/portfolio/`. All asset paths are relative, so if the repository is
+renamed again, only the four absolute addresses at the top of `index.html` need updating.
