@@ -20,6 +20,8 @@
   --accent-2-rgb: 124, 58, 237;
   --on-accent: #000;            /* text on accent-colored buttons */
   --btn-hover: #fff;
+  --title-fill: var(--bg);      /* outlined job title: background fill + 2px outline */
+  --title-stroke: 2px;
   --number: #2a2a3e;            /* large project numbers */
   --nav-bg: rgba(10, 10, 15, .85);
   --grid-alpha: .035;
@@ -48,6 +50,8 @@
   --muted: #565a6e;
   --on-accent: #fff;
   --btn-hover: #14151f;
+  --title-fill: var(--accent);  /* solid job title, easier to read on a light background */
+  --title-stroke: 0;
   --number: #d3d7e4;
   --nav-bg: rgba(246, 247, 251, .85);
   --grid-alpha: .07;
@@ -112,7 +116,7 @@ section { max-width: 1200px; margin: 0 auto; padding: 6rem var(--gutter); }
 .hero-content { min-width: 0; }
 .hero-name, .hero-title { display: block; animation: fade-up .7s .1s ease both; }
 .hero-name { font: 700 clamp(2.4rem, 7vw, 6.5rem)/1.05 var(--font-name); letter-spacing: -.03em; margin-bottom: 1.5rem; }
-.hero-title { font: 800 clamp(1.5rem, 3vw, 2.5rem)/1.15 var(--font-display); letter-spacing: -.01em; margin-bottom: 2.5rem; color: var(--bg); -webkit-text-stroke: 2px var(--accent); paint-order: stroke fill; } /* the fill hides overlapping letter outlines */
+.hero-title { font: 800 clamp(1.5rem, 3vw, 2.5rem)/1.15 var(--font-display); letter-spacing: -.01em; margin-bottom: 2.5rem; color: var(--title-fill); -webkit-text-stroke: var(--title-stroke) var(--accent); paint-order: stroke fill; } /* the fill hides overlapping letter outlines */
 .hero-role { max-width: 580px; margin-bottom: 2.5rem; font-size: clamp(.85rem, 1.5vw, 1rem); line-height: 1.8; color: var(--muted); animation: fade-up .7s .2s ease both; }
 .hero-role strong { color: var(--text); font-weight: 500; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 1rem; animation: fade-up .7s .3s ease both; }
