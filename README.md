@@ -17,6 +17,11 @@ assets/resume       resume PDF behind the download buttons
 - Resume: replace `assets/resume/Chirag-Patel-Resume.pdf` and keep the same file name.
 - Colors and fonts: the top of `css/style.css`.
 
+## Switch between light and dark
+
+Near the top of `index.html` is `<html lang="en" data-theme="light">`. Remove `data-theme="light"` for the dark
+theme, or add it back for light. Both sets of colors are at the top of `css/style.css`.
+
 ## Preview locally
 
 `python3 -m http.server`, then open http://localhost:8000

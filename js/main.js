@@ -3,6 +3,10 @@
   const menu = document.querySelector('.nav-links');
   const links = [...menu.querySelectorAll('a')];
 
+  // Match the phone browser's toolbar to the current theme
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+
   // Mobile menu
   const setMenu = (open) => {
     menu.classList.toggle('open', open);

@@ -5,7 +5,9 @@
 /* Only downloaded on devices without Gill Sans or Trebuchet, such as Android phones */
 @font-face { font-family: 'Fira Sans'; src: url('../assets/fonts/fira-sans-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
-/* ───────── Theme: change colors and fonts here ───────── */
+/* ───────── Theme: change colors and fonts here ─────────
+   Two themes: dark is the base, light overrides it below.
+   <html data-theme="light"> in index.html turns light on. Remove data-theme="light" to go back to dark. */
 :root {
   --bg: #0a0a0f;
   --card: #13131c;
@@ -15,7 +17,18 @@
   --accent-2: #7c3aed;
   --text: #e8e8f0;
   --muted: #85859c;
-  --device: #2a2a3e;
+  --accent-2-rgb: 124, 58, 237;
+  --on-accent: #000;            /* text on accent-colored buttons */
+  --btn-hover: #fff;
+  --number: #2a2a3e;            /* large project numbers */
+  --nav-bg: rgba(10, 10, 15, .85);
+  --grid-alpha: .035;
+  --card-shadow: none;
+  --device: #2a2a3e;            /* phone frame */
+  --device-bar: rgba(19, 19, 28, .95);
+  --device-card: rgba(255, 255, 255, .03);
+  --device-line: rgba(255, 255, 255, .06);
+  --device-shadow: 0 10px 30px rgba(0, 0, 0, .5);
 
   --font-display: 'Syne', sans-serif;
   --font-body: 'DM Mono', ui-monospace, Menlo, monospace;
@@ -23,6 +36,28 @@
 
   --gutter: 4rem;
   --nav-h: 60px;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f6f7fb;
+  --card: #fff;
+  --border: #dcdfe9;
+  --accent: #00748f;
+  --accent-rgb: 0, 116, 143;
+  --text: #14151f;
+  --muted: #565a6e;
+  --on-accent: #fff;
+  --btn-hover: #14151f;
+  --number: #d3d7e4;
+  --nav-bg: rgba(246, 247, 251, .85);
+  --grid-alpha: .07;
+  --card-shadow: 0 1px 3px rgba(20, 21, 31, .05);
+  --device: #1f2030;
+  --device-bar: rgba(255, 255, 255, .95);
+  --device-card: #fff;
+  --device-line: #dcdfe9;
+  --device-shadow: 0 24px 50px rgba(20, 21, 31, .22);
+  color-scheme: light;
 }
 
 /* ───────── Base ───────── */
@@ -39,7 +74,7 @@ hr { border: 0; border-top: 1px solid var(--border); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 .icon { width: 1.15rem; height: 1.15rem; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .icon-fill { fill: currentColor; stroke: none; }
-.skip-link { position: fixed; top: -4rem; left: 1rem; z-index: 200; padding: .7rem 1rem; background: var(--accent); color: #000; }
+.skip-link { position: fixed; top: -4rem; left: 1rem; z-index: 200; padding: .7rem 1rem; background: var(--accent); color: var(--on-accent); }
 .skip-link:focus { top: .5rem; }
 
 section { max-width: 1200px; margin: 0 auto; padding: 6rem var(--gutter); }
@@ -49,7 +84,7 @@ section { max-width: 1200px; margin: 0 auto; padding: 6rem var(--gutter); }
 .nav {
   position: fixed; inset: 0 0 auto; z-index: 100; height: var(--nav-h);
   display: flex; justify-content: space-between; align-items: center; padding: 0 var(--gutter);
-  background: rgba(10, 10, 15, .85); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  background: var(--nav-bg); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
 }
 .nav-logo { font: 800 1.1rem var(--font-display); letter-spacing: -.02em; color: var(--accent); }
@@ -65,13 +100,13 @@ section { max-width: 1200px; margin: 0 auto; padding: 6rem var(--gutter); }
   display: flex; align-items: center; padding: 8rem 0 7rem;
   background:
     radial-gradient(ellipse 60% 50% at 70% 50%, rgba(var(--accent-rgb), .06), transparent 60%),
-    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(124, 58, 237, .08), transparent 60%);
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(var(--accent-2-rgb), .08), transparent 60%);
 }
 .hero::before { /* grid lines */
   content: ''; position: absolute; inset: 0;
   background:
-    linear-gradient(rgba(var(--accent-rgb), .035) 1px, transparent 1px) 0 0 / 60px 60px,
-    linear-gradient(90deg, rgba(var(--accent-rgb), .035) 1px, transparent 1px) 50% 0 / 60px 60px;
+    linear-gradient(rgba(var(--accent-rgb), var(--grid-alpha)) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, rgba(var(--accent-rgb), var(--grid-alpha)) 1px, transparent 1px) 50% 0 / 60px 60px;
 }
 .hero-inner { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
 .hero-content { min-width: 0; }
@@ -84,8 +119,8 @@ section { max-width: 1200px; margin: 0 auto; padding: 6rem var(--gutter); }
 
 .btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.6rem; border: 1px solid transparent; border-radius: 3px; font-size: .78rem; line-height: 1.3; letter-spacing: .08em; text-transform: uppercase; transition: color .2s, background-color .2s, border-color .2s, transform .2s, box-shadow .2s; }
 .btn .icon { width: 1rem; height: 1rem; }
-.btn-primary { background: var(--accent); color: #000; font-weight: 500; }
-.btn-primary:hover { background: #fff; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(var(--accent-rgb), .3); }
+.btn-primary { background: var(--accent); color: var(--on-accent); font-weight: 500; }
+.btn-primary:hover { background: var(--btn-hover); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(var(--accent-rgb), .3); }
 .btn-ghost { border-color: var(--border); color: var(--muted); }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
@@ -94,16 +129,16 @@ section { max-width: 1200px; margin: 0 auto; padding: 6rem var(--gutter); }
 
 /* Phone */
 .hero-visual { flex-shrink: 0; perspective: 1000px; animation: fade-up .7s .3s ease both; }
-.phone { position: relative; width: 260px; height: 520px; overflow: hidden; border: 8px solid var(--device); border-radius: 40px; box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
-  background: radial-gradient(circle at 100% 0, rgba(124, 58, 237, .12), transparent 70%), radial-gradient(circle at 0 100%, rgba(var(--accent-rgb), .1), transparent 70%), var(--bg);
+.phone { position: relative; width: 260px; height: 520px; overflow: hidden; border: 8px solid var(--device); border-radius: 40px; box-shadow: var(--device-shadow);
+  background: radial-gradient(circle at 100% 0, rgba(var(--accent-2-rgb), .12), transparent 70%), radial-gradient(circle at 0 100%, rgba(var(--accent-rgb), .1), transparent 70%), var(--bg);
   transform: rotateY(-15deg) rotateX(5deg); animation: float 6s ease-in-out infinite; }
 .phone::before { content: ''; position: absolute; top: 0; left: 50%; z-index: 1; width: 120px; height: 24px; margin-left: -60px; background: var(--device); border-radius: 0 0 16px 16px; }
-.phone-bar { height: 70px; display: flex; align-items: flex-end; padding: 0 1.5rem 12px; font: 700 .8rem var(--font-display); background: rgba(19, 19, 28, .95); border-bottom: 1px solid var(--border); }
+.phone-bar { height: 70px; display: flex; align-items: flex-end; padding: 0 1.5rem 12px; font: 700 .8rem var(--font-display); background: var(--device-bar); border-bottom: 1px solid var(--border); }
 .phone-body { display: grid; gap: 1rem; padding: 1.5rem; }
-.phone-card { display: flex; align-items: center; gap: .75rem; height: 60px; padding: 0 .85rem; border: 1px solid rgba(255, 255, 255, .06); border-radius: 12px; background: rgba(255, 255, 255, .03); }
-.phone-card i { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, rgba(var(--accent-rgb), .55), rgba(124, 58, 237, .55)); }
+.phone-card { display: flex; align-items: center; gap: .75rem; height: 60px; padding: 0 .85rem; border: 1px solid var(--device-line); border-radius: 12px; background: var(--device-card); }
+.phone-card i { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, rgba(var(--accent-rgb), .55), rgba(var(--accent-2-rgb), .55)); }
 .phone-card b { font: 600 .75rem var(--font-display); }
-.phone-fab { position: absolute; right: 24px; bottom: 30px; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--accent); color: #000; font-size: 1.5rem; font-weight: 500; }
+.phone-fab { position: absolute; right: 24px; bottom: 30px; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 1.5rem; font-weight: 500; }
 
 /* ───────── Experience ───────── */
 .timeline { border-top: 1px solid var(--border); }
@@ -121,7 +156,7 @@ section { max-width: 1200px; margin: 0 auto; padding: 6rem var(--gutter); }
 
 /* ───────── Skills ───────── */
 .skills-grid, .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-.skill-card, .project-card, .facts { background: var(--card); border: 1px solid var(--border); border-radius: 6px; }
+.skill-card, .project-card, .facts { background: var(--card); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--card-shadow); }
 .skill-card { padding: 1.5rem; transition: border-color .2s, transform .2s; }
 .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
 .skill-card h3 { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; font: 700 .9rem/1.3 var(--font-display); }
@@ -133,7 +168,7 @@ section { max-width: 1200px; margin: 0 auto; padding: 6rem var(--gutter); }
 /* ───────── Projects ───────── */
 .projects-grid { counter-reset: project; }
 .project-card { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 2rem; counter-increment: project; transition: border-color .2s, transform .2s; }
-.project-card::before { content: counter(project, decimal-leading-zero); margin-bottom: 1rem; font: 800 3rem/1 var(--font-display); color: var(--device); }
+.project-card::before { content: counter(project, decimal-leading-zero); margin-bottom: 1rem; font: 800 3rem/1 var(--font-display); color: var(--number); }
 .project-card::after { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform: scaleX(0); transition: transform .3s; }
 .project-card:hover { transform: translateY(-4px); border-color: rgba(var(--accent-rgb), .2); }
 .project-card:hover::after { transform: scaleX(1); }
