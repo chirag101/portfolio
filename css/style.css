@@ -114,8 +114,10 @@ section { max-width: 1200px; margin: 0 auto; padding: 6rem var(--gutter); }
 }
 .hero-inner { position: relative; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: center; justify-content: space-between; gap: 3rem; }
 .hero-content { min-width: 0; }
-.hero-name, .hero-title { display: block; animation: fade-up .7s .1s ease both; }
-.hero-name { font: 700 clamp(2.4rem, 7vw, 6.5rem)/1.05 var(--font-name); letter-spacing: -.03em; margin-bottom: 1.5rem; }
+.hero-id, .hero-title { display: block; animation: fade-up .7s .1s ease both; }
+.hero-id { display: flex; align-items: center; gap: 1.75rem; margin-bottom: 1.5rem; }
+.hero-photo { width: clamp(104px, 11vw, 160px); height: auto; aspect-ratio: 1; flex-shrink: 0; object-fit: cover; border-radius: 50%; border: 3px solid var(--card); box-shadow: 0 0 0 2px var(--accent), var(--device-shadow); }
+.hero-name { font: 700 clamp(2.4rem, 6.6vw, 6rem)/1.05 var(--font-name); letter-spacing: -.03em; }
 .hero-title { font: 800 clamp(1.5rem, 3vw, 2.5rem)/1.15 var(--font-display); letter-spacing: -.01em; margin-bottom: 2.5rem; color: var(--title-fill); -webkit-text-stroke: var(--title-stroke) var(--accent); paint-order: stroke fill; } /* the fill hides overlapping letter outlines */
 .hero-role { max-width: 580px; margin-bottom: 2.5rem; font-size: clamp(.85rem, 1.5vw, 1rem); line-height: 1.8; color: var(--muted); animation: fade-up .7s .2s ease both; }
 .hero-role strong { color: var(--text); font-weight: 500; }
@@ -236,6 +238,8 @@ footer { display: flex; justify-content: space-between; gap: .5rem; padding: 2re
 
   .hero { min-height: auto; padding: 7rem 0 4rem; }
   .hero-inner { flex-direction: column; gap: 3rem; text-align: center; }
+  .hero-id { flex-direction: column; gap: 1.25rem; }
+  .hero-photo { width: 144px; }
   .hero-role { margin-inline: auto; }
   .hero-cta { justify-content: center; }
   .hero-scroll { display: none; }
@@ -251,7 +255,8 @@ footer { display: flex; justify-content: space-between; gap: .5rem; padding: 2re
 @media (max-width: 480px) {
   :root { --gutter: 1rem; }
   section { padding-block: 3.5rem; }
-  .hero-name { font-size: clamp(2.4rem, 13vw, 3.4rem); margin-bottom: 1rem; }
+  .hero-id { margin-bottom: 1rem; }
+  .hero-name { font-size: clamp(2.4rem, 13vw, 3.4rem); }
   .hero-title { margin-bottom: 1.75rem; }
   .phone { width: 208px; height: 416px; border-width: 7px; border-radius: 34px; }
   .phone-body { padding: 1rem; gap: .75rem; }

@@ -24,6 +24,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Chirag Patel",
+    "image": "https://chirag101.github.io/portfolio/assets/images/chirag-patel.jpg",
     "jobTitle": "Senior Mobile Application Developer",
     "url": "https://chirag101.github.io/portfolio/",
     "worksFor": { "@type": "Organization", "name": "Clarion Technologies" },
@@ -36,7 +37,7 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-mono-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <script>document.documentElement.classList.add('js');</script>
   <script src="js/main.js" defer></script>
 </head>
@@ -81,7 +82,11 @@
       <div class="hero-inner">
         <div class="hero-content">
           <h1>
-            <span class="hero-name">Chirag Patel</span>
+            <!-- EDIT: to change the photo, replace assets/images/chirag-patel.jpg with another square image -->
+            <span class="hero-id">
+              <img class="hero-photo" src="assets/images/chirag-patel.jpg" width="480" height="480" alt="" fetchpriority="high">
+              <span class="hero-name">Chirag Patel</span>
+            </span>
             <span class="hero-title">Senior Mobile Application Developer</span>
           </h1>
           <p class="hero-role">
